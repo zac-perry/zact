@@ -58,6 +58,9 @@ func clearPublicAndRebuild() {
 	)
 }
 
+/**
+ * Driver function for building everything
+ */
 func buildSite() {
 	// order:
 	/*
@@ -69,9 +72,12 @@ func buildSite() {
 	posts := collectPosts()
 	buildHomePage()
 	buildPostsIndexPage(posts)
-	//buildPostsIndividualPages()
+	// buildPostsIndividualPages()
 }
 
+/****
+	* Functions for parsing post data
+****/
 type Post struct {
 	Title    string   `yaml:"title"`
 	Date     string   `yaml:"date"`
@@ -122,6 +128,9 @@ func parsePostData(filePath string) Post {
 	return post
 }
 
+/****
+	* Functions to build out the different pages
+****/
 func buildHomePage() {
 	tmpl, _ := template.ParseFiles("templates/home.html")
 	file, _ := os.Create("public/index.html")
@@ -151,6 +160,7 @@ func buildPostIndividualPages(posts []Post) {
 	// insert it into the Post html template then
 }
 
+// Optional serve to test locally
 func serve() {
 	http.Handle("/", http.FileServer(http.Dir("./public/")))
 	log.Println("Dev server running on :8080")
