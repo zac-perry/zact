@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{.Title}}</title>
+</head>
+<h1> {{.Title }} </h1>
+<nav class="navbar">
+  <h3><a href="/">home</a></h3>
+  <p><a href="/posts">posts</a></p>
+  <p><a href="/projects">projects</a></p>
+  <p><a href="/about">about</a></p>
+</nav>
+
+<body>
+  <ul>
+    {{range .Posts}}
+    <li>
+      <a href="/posts/{{.Slug}}/"> {{.Title}}</a>
+      <span class="date"> {{.Date}} </span>
+      {{if .Tags}}
+      <div class="tags">
+        {{range .Tags}}
+        <span class="tag"> {{.}}</span>
+        {{end}}
+      </div>
+      {{end}}
+    </li>
+    {{end}}
+  </ul>
+</body>
+
+</html>

@@ -1,0 +1,4 @@
+./public/
+./public/posts/
+./public/projects/
+./public/about/
