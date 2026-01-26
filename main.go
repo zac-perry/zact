@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"fmt"
 	"html/template"
+	"io"
 	"io/fs"
 	"log"
 	"net/http"
@@ -12,6 +13,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/yuin/goldmark"
 	"gopkg.in/yaml.v3"
 )
 
@@ -59,20 +61,76 @@ func clearPublicAndRebuild() {
 }
 
 /**
+ * Copies all static files (CSS, images, etc.) to the public directory
+ */
+func copyStaticFiles() {
+	err := filepath.Walk("./static/", func(path string, info fs.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+
+		// Skip the static directory itself
+		if path == "./static/" {
+			return nil
+		}
+
+		// Create relative path
+		relPath, err := filepath.Rel("./static/", path)
+		if err != nil {
+			return err
+		}
+
+		destPath := filepath.Join("./public/", relPath)
+
+		if info.IsDir() {
+			// Create directory in public
+			return os.MkdirAll(destPath, 0755)
+		}
+
+		// Copy file
+		sourceFile, err := os.Open(path)
+		if err != nil {
+			return err
+		}
+		defer sourceFile.Close()
+
+		destFile, err := os.Create(destPath)
+		if err != nil {
+			return err
+		}
+		defer destFile.Close()
+
+		_, err = io.Copy(destFile, sourceFile)
+		if err != nil {
+			return err
+		}
+
+		log.Printf("Copied static file: %s -> %s\n", path, destPath)
+		return nil
+	})
+
+	if err != nil {
+		log.Fatal("Error copying static files: ", err.Error())
+	}
+}
+
+/**
  * Driver function for building everything
  */
 func buildSite() {
 	// order:
 	/*
-				1. Collect all post data in content/posts
-				2. Build the Home page
-				3. Build the Posts index page with links
-		    4. Build the individual post pages
+				1. Copy static files (CSS, images, etc.)
+				2. Collect all post data in content/posts
+				3. Build the Home page
+				4. Build the Posts index page with links
+		    5. Build the individual post pages
 	*/
+	copyStaticFiles()
 	posts := collectPosts()
 	buildHomePage()
 	buildPostsIndexPage(posts)
-	// buildPostsIndividualPages()
+	buildPostIndividualPages(posts)
 }
 
 /****
@@ -119,6 +177,17 @@ func parsePostData(filePath string) Post {
 	contentParts := bytes.Split(content, []byte("---"))
 	if len(contentParts) == 3 {
 		yaml.Unmarshal(contentParts[1], &post)
+
+		// Convert markdown content to HTML
+		markdownContent := contentParts[2]
+		var htmlBuffer bytes.Buffer
+		if err := goldmark.Convert(markdownContent, &htmlBuffer); err != nil {
+			log.Fatal(
+				"An error occurred converting markdown to HTML: ",
+				err.Error(),
+			)
+		}
+		post.Content = template.HTML(htmlBuffer.String())
 	}
 
 	filename := filepath.Base(filePath)
@@ -156,8 +225,35 @@ func buildPostsIndexPage(posts []Post) {
 }
 
 func buildPostIndividualPages(posts []Post) {
-	// parse the md into html
-	// insert it into the Post html template then
+	tmpl, err := template.ParseFiles("templates/post.html")
+	if err != nil {
+		log.Fatal("Error parsing post template: ", err.Error())
+	}
+
+	for _, post := range posts {
+		// Create directory for the post
+		postDir := filepath.Join("public", "posts", post.Slug)
+		err := os.MkdirAll(postDir, 0755)
+		if err != nil {
+			log.Fatal("Error creating post directory: ", err.Error())
+		}
+
+		// Create the index.html file for this post
+		filePath := filepath.Join(postDir, "index.html")
+		file, err := os.Create(filePath)
+		if err != nil {
+			log.Fatal("Error creating post file: ", err.Error())
+		}
+
+		// Execute the template with the post data
+		err = tmpl.Execute(file, post)
+		if err != nil {
+			log.Fatal("Error executing post template: ", err.Error())
+		}
+
+		file.Close()
+		log.Printf("Generated post: %s\n", filePath)
+	}
 }
 
 // Optional serve to test locally

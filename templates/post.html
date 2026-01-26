@@ -3,9 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Individual post</title>
+  <link rel="stylesheet" href="/style.css">
+  <title>{{.Title}}</title>
 </head>
 <body>
-  
+  <nav class="navbar">
+    <h3><a href="/">home</a></h3>
+    <p><a href="/posts" class="active">posts</a></p>
+    <p><a href="/projects">projects</a></p>
+    <p><a href="/about">about</a></p>
+  </nav>
+
+  <article>
+    <header>
+      <h1>{{.Title}}</h1>
+      <p class="date">{{.Date}}</p>
+      {{if .Tags}}
+      <div class="tags">
+        {{range .Tags}}
+        <span class="tag">{{.}}</span>
+        {{end}}
+      </div>
+      {{end}}
+    </header>
+
+    <div class="content">
+      {{.Content}}
+    </div>
+  </article>
+
+  <footer>
+    <p><a href="/posts">← Back to posts</a></p>
+  </footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
-- [ ] Convert markdown documents into html
-- [ ] render templates and inserts markdown content
+- [x] Convert markdown documents into html
+- [x] render templates and inserts markdown content
 - [ ] build indexes
 - [ ] automate deployment with github actions
 
@@ -30,8 +30,13 @@ static/
     - css
 
 # TODO next: 
-- [ ] Function to parse the md to html for individual posts. Then, integrate with the posts template.
-- [ ] Work on the functions to parse out the html and stuff for other pages
+- [x] Function to parse the md to html for individual posts. Then, integrate with the posts template.
+- [x] Work on the functions to parse out the html and stuff for other pages
+
+## Currently
+- have the posts page rendering with links to the individual posts as they are added
+- Now -- i need to make sure I am parsing the markdown files correctly and integrating it with the post html pages
+- Need to ensure that i also have a post html template to use (include home button, etc.)
 
 
 # TODO at some point
