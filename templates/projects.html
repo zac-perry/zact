@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+  <title>{{.Title}}</title>
+</head>
+<body>
+  <h1>~/zac/projects</h1>
+
+  <nav class="navbar">
+    <h3><a href="/">home</a></h3>
+    <p><a href="/posts">posts</a></p>
+    <p><a href="/projects" class="active">projects</a></p>
+    <p><a href="/about">about</a></p>
+    <p><a href="/changelog">changelog</a></p>
+  </nav>
+
+  <ul class="ls-listing">
+    {{range .Projects}}
+    <li>
+      <div class="ls-row">
+        <span class="permissions">drwxr-xr-x</span>
+        <span class="ls-date">{{.Date}}</span>
+        <a href="/projects/{{.Slug}}/" class="filename">{{.Slug}}/</a>
+      </div>
+      {{if .Tags}}
+      <div class="tags">
+        {{range .Tags}}
+        <span class="tag">{{.}}</span>
+        {{end}}
+      </div>
+      {{end}}
+    </li>
+    {{end}}
+  </ul>
+</body>
+</html>

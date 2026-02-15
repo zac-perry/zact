@@ -1,50 +1,57 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="/style.css">
-  <title>Epic posts</title>
+  <title>Posts</title>
 </head>
-<h1> Epic posts </h1>
-<nav class="navbar">
-  <h3><a href="/">home</a></h3>
-  <p><a href="/posts" class="active">posts</a></p>
-  <p><a href="/projects">projects</a></p>
-  <p><a href="/about">about</a></p>
-</nav>
-
 <body>
-  <ul>
+  <h1>~/zac/posts</h1>
+
+  <nav class="navbar">
+    <h3><a href="/">home</a></h3>
+    <p><a href="/posts" class="active">posts</a></p>
+    <p><a href="/projects">projects</a></p>
+    <p><a href="/about">about</a></p>
+    <p><a href="/changelog">changelog</a></p>
+  </nav>
+
+  <ul class="ls-listing">
     
     <li>
-      <a href="/posts/a-new-test/"> Trying out parsing multiple things at once maybe</a>
-      <span class="date"> 2024-01-15 </span>
+      <div class="ls-row">
+        <span class="permissions">-rw-r--r--</span>
+        <span class="ls-date">2025-08-15</span>
+        <a href="/posts/a-new-test/" class="filename">a-new-test.md</a>
+      </div>
       
       <div class="tags">
         
-        <span class="tag"> go</span>
+        <span class="tag">go</span>
         
-        <span class="tag"> programming</span>
+        <span class="tag">programming</span>
         
-        <span class="tag"> markdown</span>
+        <span class="tag">markdown</span>
         
-        <span class="tag"> parsing</span>
+        <span class="tag">parsing</span>
         
       </div>
       
     </li>
     
     <li>
-      <a href="/posts/test/"> My First Blog Post</a>
-      <span class="date"> 2024-01-15 </span>
+      <div class="ls-row">
+        <span class="permissions">-rw-r--r--</span>
+        <span class="ls-date">2024-01-15</span>
+        <a href="/posts/test/" class="filename">test.md</a>
+      </div>
       
       <div class="tags">
         
-        <span class="tag"> go</span>
+        <span class="tag">go</span>
         
-        <span class="tag"> programming</span>
+        <span class="tag">programming</span>
         
       </div>
       
@@ -52,5 +59,4 @@
     
   </ul>
 </body>
-
 </html>

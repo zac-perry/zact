@@ -9,18 +9,49 @@
 </head>
 
 <body>
-  <h1>zac's site</h1>
+  <h1>~/zac</h1>
 
   <nav class="navbar">
     <h3><a href="/" class="active">home</a></h3>
     <p><a href="/posts">posts</a></p>
     <p><a href="/projects">projects</a></p>
     <p><a href="/about">about</a></p>
+    <p><a href="/changelog">changelog</a></p>
   </nav>
 
-  <section>
-    <p>Welcome!</p>
+  <div class="terminal-box">
+    <div class="terminal-header">
+      <span class="terminal-title">zac@localhost:~</span>
+    </div>
+    <div class="terminal-body">
+      <p class="terminal-command"><span class="terminal-prompt">$</span> cat intro.txt</p>
+      <p class="terminal-output">{{.Intro}}<span class="terminal-cursor">_</span></p>
+    </div>
+  </div>
+
+  {{if .LatestPosts}}
+  <section class="latest-posts">
+    <h2>latest posts</h2>
+    <ul class="ls-listing">
+      {{range .LatestPosts}}
+      <li>
+        <div class="ls-row">
+          <span class="permissions">-rw-r--r--</span>
+          <span class="ls-date">{{.Date}}</span>
+          <a href="/posts/{{.Slug}}/" class="filename">{{.Slug}}.md</a>
+        </div>
+        {{if .Tags}}
+        <div class="tags">
+          {{range .Tags}}
+          <span class="tag">{{.}}</span>
+          {{end}}
+        </div>
+        {{end}}
+      </li>
+      {{end}}
+    </ul>
   </section>
+  {{end}}
 </body>
 
 </html>

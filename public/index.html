@@ -9,18 +9,72 @@
 </head>
 
 <body>
-  <h1>zac's site</h1>
+  <h1>~/zac</h1>
 
   <nav class="navbar">
     <h3><a href="/" class="active">home</a></h3>
     <p><a href="/posts">posts</a></p>
     <p><a href="/projects">projects</a></p>
     <p><a href="/about">about</a></p>
+    <p><a href="/changelog">changelog</a></p>
   </nav>
 
-  <section>
-    <p>Welcome!</p>
+  <div class="terminal-box">
+    <div class="terminal-header">
+      <span class="terminal-title">zac@localhost:~</span>
+    </div>
+    <div class="terminal-body">
+      <p class="terminal-command"><span class="terminal-prompt">$</span> cat intro.txt</p>
+      <p class="terminal-output">Hi, I&#39;m Zac! Welcome!<span class="terminal-cursor">_</span></p>
+    </div>
+  </div>
+
+  
+  <section class="latest-posts">
+    <h2>latest posts</h2>
+    <ul class="ls-listing">
+      
+      <li>
+        <div class="ls-row">
+          <span class="permissions">-rw-r--r--</span>
+          <span class="ls-date">2025-08-15</span>
+          <a href="/posts/a-new-test/" class="filename">a-new-test.md</a>
+        </div>
+        
+        <div class="tags">
+          
+          <span class="tag">go</span>
+          
+          <span class="tag">programming</span>
+          
+          <span class="tag">markdown</span>
+          
+          <span class="tag">parsing</span>
+          
+        </div>
+        
+      </li>
+      
+      <li>
+        <div class="ls-row">
+          <span class="permissions">-rw-r--r--</span>
+          <span class="ls-date">2024-01-15</span>
+          <a href="/posts/test/" class="filename">test.md</a>
+        </div>
+        
+        <div class="tags">
+          
+          <span class="tag">go</span>
+          
+          <span class="tag">programming</span>
+          
+        </div>
+        
+      </li>
+      
+    </ul>
   </section>
+  
 </body>
 
 </html>
