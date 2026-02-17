@@ -15,4 +15,7 @@ clean:
 	@go clean
 	rm bin/main
 
+run: build
+	./bin/main
+
 .PHONY: fmt lint vet build clean

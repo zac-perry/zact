@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+  <title>{{.Tag}}</title>
+</head>
+<body>
+  <h1>~/zac/tags/{{.Tag}}</h1>
+
+  <nav class="navbar">
+    <h3><a href="/">~/zac</a></h3>
+    <p><a href="/posts">posts</a></p>
+    <p><a href="/projects">projects</a></p>
+    <p><a href="/tags" class="active">tags</a></p>
+    <p><a href="/about">about</a></p>
+    <p><a href="/archive">archive</a></p>
+    <p><a href="/changelog">changelog</a></p>
+  </nav>
+
+  <p class="tag-count">{{.TotalCount}} item{{if ne .TotalCount 1}}s{{end}} tagged [{{.Tag}}]</p>
+
+  {{if gt .PostCount 0}}
+  <h2 class="section-header">posts</h2>
+  <ul class="ls-listing">
+    {{range .Posts}}
+    <li>
+      <div class="ls-row">
+        <span class="permissions">-rw-r--r--</span>
+        <span class="ls-date">{{.Date}}</span>
+        <a href="/posts/{{.Slug}}/" class="filename">{{.Slug}}.md</a>
+      </div>
+      {{if .Tags}}
+      <div class="tags">
+        {{range .Tags}}
+        <a href="/tags/{{.}}/" class="tag">{{.}}</a>
+        {{end}}
+      </div>
+      {{end}}
+    </li>
+    {{end}}
+  </ul>
+  {{end}}
+
+  {{if gt .ProjectCount 0}}
+  <h2 class="section-header">projects</h2>
+  <ul class="ls-listing">
+    {{range .Projects}}
+    <li>
+      <div class="ls-row">
+        <span class="permissions">drwxr-xr-x</span>
+        <span class="ls-date">{{.Date}}</span>
+        <a href="/projects/{{.Slug}}/" class="filename">{{.Slug}}/</a>
+      </div>
+      {{if .Tags}}
+      <div class="tags">
+        {{range .Tags}}
+        <a href="/tags/{{.}}/" class="tag">{{.}}</a>
+        {{end}}
+      </div>
+      {{end}}
+    </li>
+    {{end}}
+  </ul>
+  {{end}}
+
+  <footer class="site-footer">
+    <div class="back-links">
+      <a href="/tags">← all tags</a>
+    </div>
+    {{if .Socials}}
+    <div class="social-links">
+      {{range .Socials}}
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">[{{.Name}}]</a>
+      {{end}}
+    </div>
+    {{end}}
+  </footer>
+</body>
+</html>

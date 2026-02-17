@@ -2,4 +2,5 @@
 ./public/posts/
 ./public/projects/
 ./public/about/
+./public/archive/
 ./public/changelog/

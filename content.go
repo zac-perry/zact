@@ -10,19 +10,25 @@ import (
 	"strings"
 
 	"github.com/yuin/goldmark"
+	highlighting "github.com/yuin/goldmark-highlighting/v2"
+	"github.com/yuin/goldmark/extension"
 	"gopkg.in/yaml.v3"
 )
 
+// mdParser handles markdown->HTML with syntax highlighting and footnotes baked in
+var mdParser = goldmark.New(
+	goldmark.WithExtensions(
+		highlighting.NewHighlighting(
+			highlighting.WithStyle("monokai"),
+			highlighting.WithFormatOptions(),
+		),
+		extension.Footnote,
+	),
+)
+
 /*
-parseFrontmatter splits content on "---" delimiters and extracts
-YAML frontmatter from markdown content. Returns the frontmatter bytes,
-remaining markdown bytes, and a boolean indicating success.
-Expected format:
----
-title: My Post
-date: 2024-01-01
----
-Markdown content here...
+parseFrontmatter splits on "---" to separate YAML metadata from markdown body.
+Returns (frontmatter, markdown, ok). If there's no frontmatter, ok is false.
 */
 func parseFrontmatter(content []byte) (frontmatter []byte, markdown []byte, ok bool) {
 	parts := bytes.Split(content, []byte("---"))
@@ -33,20 +39,19 @@ func parseFrontmatter(content []byte) (frontmatter []byte, markdown []byte, ok b
 }
 
 /*
-convertMarkdown converts raw markdown bytes to HTML using goldmark.
-Returns the rendered HTML wrapped in template.HTML for safe rendering.
+convertMarkdown turns markdown into HTML. Returns template.HTML so Go
+doesn't escape it when rendering templates.
 */
 func convertMarkdown(markdown []byte) (template.HTML, error) {
 	var buf bytes.Buffer
-	if err := goldmark.Convert(markdown, &buf); err != nil {
+	if err := mdParser.Convert(markdown, &buf); err != nil {
 		return "", err
 	}
 	return template.HTML(buf.String()), nil
 }
 
 /*
-collectMarkdownFiles walks a directory recursively and returns
-paths to all files with a .md extension.
+collectMarkdownFiles walks a directory and returns all .md file paths.
 */
 func collectMarkdownFiles(dir string) ([]string, error) {
 	var files []string
@@ -63,11 +68,13 @@ func collectMarkdownFiles(dir string) ([]string, error) {
 }
 
 /*
-collectPosts finds all markdown files in content/posts/,
-parses each one into a Post struct, and returns the collection.
-Logs warnings for any files that fail to parse but continues processing.
+collectPosts grabs all markdown files from content/posts/ and parses them.
+Bad files get logged but don't stop the build.
 */
 func collectPosts() []Post {
+	logger := NewLogger("posts")
+	logger.Start()
+
 	files, err := collectMarkdownFiles("./content/posts/")
 	if err != nil {
 		log.Printf("Warning: error walking posts directory: %v", err)
@@ -76,21 +83,21 @@ func collectPosts() []Post {
 
 	posts := make([]Post, 0, len(files))
 	for _, path := range files {
-		log.Printf("Parsing post: %s", path)
 		post, err := parsePostData(path)
 		if err != nil {
 			log.Printf("Warning: failed to parse %s: %v", path, err)
 			continue
 		}
+		logger.Item(post.Slug)
 		posts = append(posts, post)
 	}
+	logger.Done()
 	return posts
 }
 
 /*
-parsePostData reads a markdown file and parses it into a Post struct.
-Extracts YAML frontmatter for metadata (title, date, tags) and
-converts the markdown body to HTML. The slug is derived from the filename.
+parsePostData reads a single markdown file into a Post struct.
+Pulls metadata from frontmatter, converts body to HTML, slug = filename.
 */
 func parsePostData(filePath string) (Post, error) {
 	content, err := os.ReadFile(filePath)
@@ -117,11 +124,12 @@ func parsePostData(filePath string) (Post, error) {
 }
 
 /*
-collectProjects finds all markdown files in content/projects/,
-parses each one into a Project struct, and returns the collection.
-Logs warnings for any files that fail to parse but continues processing.
+collectProjects same as collectPosts but for the projects folder.
 */
 func collectProjects() []Project {
+	logger := NewLogger("projects")
+	logger.Start()
+
 	files, err := collectMarkdownFiles("./content/projects/")
 	if err != nil {
 		log.Printf("Warning: error walking projects directory: %v", err)
@@ -130,14 +138,15 @@ func collectProjects() []Project {
 
 	projects := make([]Project, 0, len(files))
 	for _, path := range files {
-		log.Printf("Parsing project: %s", path)
 		project, err := parseProjectData(path)
 		if err != nil {
 			log.Printf("Warning: failed to parse %s: %v", path, err)
 			continue
 		}
+		logger.Item(project.Slug)
 		projects = append(projects, project)
 	}
+	logger.Done()
 	return projects
 }
 

@@ -4,16 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
   <title>{{.Title}}</title>
 </head>
 <body>
   <h1>~/zac/posts/{{.Slug}}.md</h1>
 
   <nav class="navbar">
-    <h3><a href="/">home</a></h3>
+    <h3><a href="/">~/zac</a></h3>
     <p><a href="/posts" class="active">posts</a></p>
     <p><a href="/projects">projects</a></p>
+    <p><a href="/tags">tags</a></p>
     <p><a href="/about">about</a></p>
+    <p><a href="/archive">archive</a></p>
     <p><a href="/changelog">changelog</a></p>
   </nav>
 
@@ -24,7 +27,7 @@
       {{if .Tags}}
       <div class="tags">
         {{range .Tags}}
-        <span class="tag">{{.}}</span>
+        <a href="/tags/{{.}}/" class="tag">{{.}}</a>
         {{end}}
       </div>
       {{end}}
@@ -35,8 +38,19 @@
     </div>
   </article>
 
-  <footer>
-    <p><a href="/posts">← Back to posts</a></p>
+  <footer class="site-footer">
+    <div class="back-links">
+      <a href="/">← home</a>
+      <span class="separator">·</span>
+      <a href="/posts">all posts</a>
+    </div>
+    {{if .Socials}}
+    <div class="social-links">
+      {{range .Socials}}
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">[{{.Name}}]</a>
+      {{end}}
+    </div>
+    {{end}}
   </footer>
 </body>
 </html>

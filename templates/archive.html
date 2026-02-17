@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+  <title>{{.Title}}</title>
+</head>
+<body>
+  <h1>~/zac/archive</h1>
+
+  <nav class="navbar">
+    <h3><a href="/">~/zac</a></h3>
+    <p><a href="/posts">posts</a></p>
+    <p><a href="/projects">projects</a></p>
+    <p><a href="/tags">tags</a></p>
+    <p><a href="/about">about</a></p>
+    <p><a href="/archive" class="active">archive</a></p>
+    <p><a href="/changelog">changelog</a></p>
+  </nav>
+
+  <p class="archive-count">{{.TotalPosts}} posts total</p>
+
+  {{range .YearGroups}}
+  <section class="archive-year">
+    <h2>{{.Year}}</h2>
+    <ul class="ls-listing archive-listing">
+      {{range .Posts}}
+      <li>
+        <div class="ls-row archive-row">
+          <span class="permissions">-rw-r--r--</span>
+          <span class="ls-date">{{.Date}}</span>
+          <a href="/posts/{{.Slug}}/" class="filename">{{.Slug}}.md</a>
+          {{if .Tags}}
+          <span class="inline-tags">{{range .Tags}}<a href="/tags/{{.}}/" class="tag">{{.}}</a>{{end}}</span>
+          {{end}}
+        </div>
+      </li>
+      {{end}}
+    </ul>
+  </section>
+  {{end}}
+
+  {{if .Socials}}
+  <footer class="site-footer">
+    <div class="social-links">
+      {{range .Socials}}
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">[{{.Name}}]</a>
+      {{end}}
+    </div>
+  </footer>
+  {{end}}
+</body>
+</html>

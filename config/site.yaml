@@ -1,1 +1,7 @@
 intro: "Hi, I'm Zac! Welcome!"
+
+socials:
+  - name: github
+    url: https://github.com/zac-perry?tab=overview&from=2026-02-01&to=2026-02-15 
+  - name: linkedin
+    url: https://www.linkedin.com/in/zperry4

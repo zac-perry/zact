@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+  <title>{{.Title}}</title>
+</head>
+<body>
+  <h1>~/zac/tags</h1>
+
+  <nav class="navbar">
+    <h3><a href="/">~/zac</a></h3>
+    <p><a href="/posts">posts</a></p>
+    <p><a href="/projects">projects</a></p>
+    <p><a href="/tags" class="active">tags</a></p>
+    <p><a href="/about">about</a></p>
+    <p><a href="/archive">archive</a></p>
+    <p><a href="/changelog">changelog</a></p>
+  </nav>
+
+  <p class="tags-count">{{.TagCount}} tags</p>
+
+  <div class="tags-grid">
+    {{range .Tags}}
+    <a href="/tags/{{.Name}}/" class="tag-item">
+      <span class="tag-name">[{{.Name}}]</span>
+      <span class="tag-post-count">{{.Count}}</span>
+    </a>
+    {{end}}
+  </div>
+
+  {{if .Socials}}
+  <footer class="site-footer">
+    <div class="social-links">
+      {{range .Socials}}
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">[{{.Name}}]</a>
+      {{end}}
+    </div>
+  </footer>
+  {{end}}
+</body>
+</html>

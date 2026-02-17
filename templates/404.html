@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/site.js" defer></script>
+  <title>{{.Title}}</title>
+</head>
+<body>
+  <h1 id="error-path">~/zac/???</h1>
+
+  <nav class="navbar">
+    <h3><a href="/">~/zac</a></h3>
+    <p><a href="/posts">posts</a></p>
+    <p><a href="/projects">projects</a></p>
+    <p><a href="/tags">tags</a></p>
+    <p><a href="/about">about</a></p>
+    <p><a href="/archive">archive</a></p>
+    <p><a href="/changelog">changelog</a></p>
+  </nav>
+
+  <div class="error-page">
+    <pre class="ascii-art">[4] [0] [4]
+▼   ▼   ▼
+NOT FOUND</pre>
+
+    <div class="error-terminal">
+      <p class="error-command"><span class="terminal-prompt">$</span> cat <span id="attempted-path">./page</span></p>
+      <p class="error-output">cat: <span id="attempted-path-output">./page</span>: No such file or directory</p>
+    </div>
+
+    <p class="error-message">The page you're looking for doesn't exist or has been moved.</p>
+
+    <div class="error-suggestions">
+      <p class="suggestion-header"># try one of these:</p>
+      <p><a href="/">cd ~</a> <span class="suggestion-desc">go home</span></p>
+      <p><a href="/posts">ls ~/posts</a> <span class="suggestion-desc">browse posts</span></p>
+      <p><a href="/projects">ls ~/projects</a> <span class="suggestion-desc">view projects</span></p>
+    </div>
+  </div>
+
+  <script>
+    const path = window.location.pathname;
+    document.getElementById('attempted-path').textContent = '.' + path;
+    document.getElementById('attempted-path-output').textContent = '.' + path;
+    document.getElementById('error-path').textContent = '~/zac' + path;
+  </script>
+
+  {{if .Socials}}
+  <footer class="site-footer">
+    <div class="social-links">
+      {{range .Socials}}
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">[{{.Name}}]</a>
+      {{end}}
+    </div>
+  </footer>
+  {{end}}
+</body>
+</html>

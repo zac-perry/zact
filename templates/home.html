@@ -5,6 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="/style.css" />
+  <script src="/site.js" defer></script>
   <title>zac's site</title>
 </head>
 
@@ -12,10 +13,12 @@
   <h1>~/zac</h1>
 
   <nav class="navbar">
-    <h3><a href="/" class="active">home</a></h3>
+    <h3><a href="/" class="active">~/zac</a></h3>
     <p><a href="/posts">posts</a></p>
     <p><a href="/projects">projects</a></p>
+    <p><a href="/tags">tags</a></p>
     <p><a href="/about">about</a></p>
+    <p><a href="/archive">archive</a></p>
     <p><a href="/changelog">changelog</a></p>
   </nav>
 
@@ -43,7 +46,7 @@
         {{if .Tags}}
         <div class="tags">
           {{range .Tags}}
-          <span class="tag">{{.}}</span>
+          <a href="/tags/{{.}}/" class="tag">{{.}}</a>
           {{end}}
         </div>
         {{end}}
@@ -51,6 +54,16 @@
       {{end}}
     </ul>
   </section>
+  {{end}}
+
+  {{if .Socials}}
+  <footer class="site-footer">
+    <div class="social-links">
+      {{range .Socials}}
+      <a href="{{.URL}}" target="_blank" rel="noopener noreferrer">[{{.Name}}]</a>
+      {{end}}
+    </div>
+  </footer>
   {{end}}
 </body>
 
