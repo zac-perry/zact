@@ -6,7 +6,6 @@
 (function() {
   'use strict';
 
-  // Konami code easter egg: ↑↑↓↓←→←→BA
   const konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
   let konamiIndex = 0;
 
@@ -23,7 +22,6 @@
   });
 
   function activateEasterEgg() {
-    // Matrix-style rain effect
     const canvas = document.createElement('canvas');
     canvas.id = 'matrix';
     canvas.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;z-index:9999;pointer-events:none;opacity:1;transition:opacity 1.5s ease-out;';
@@ -57,12 +55,10 @@
 
     const interval = setInterval(draw, 33);
 
-    // Start fade out after 4 seconds
     setTimeout(function() {
       canvas.style.opacity = '0';
     }, 9000);
 
-    // Remove after fade completes
     setTimeout(function() {
       clearInterval(interval);
       canvas.remove();
