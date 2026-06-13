@@ -63,6 +63,9 @@ func buildSite() {
 	buildTagPages(posts, projects)
 	LogInfo("  + tag pages")
 
+	buildRobotsTxt()
+	logger.Item("robots.txt")
+
 	logger.Done()
 
 	fmt.Println("\n✓ Build complete")

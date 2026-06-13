@@ -10,6 +10,18 @@ import (
 )
 
 /*
+pageMeta builds the PageMeta block (domain, description, socials) that
+every template needs for its footer and <meta>/Open Graph tags.
+*/
+func pageMeta(description string) PageMeta {
+	return PageMeta{
+		Domain:          siteConfig.Domain,
+		MetaDescription: description,
+		Socials:         siteConfig.Socials,
+	}
+}
+
+/*
 buildHomePage generates the site's home page (public/index.html).
 It displays the intro text from config and the 5 most recent posts
 sorted by date (newest first).
@@ -39,13 +51,13 @@ func buildHomePage(posts []Post, config SiteConfig) {
 	}
 
 	data := struct {
+		PageMeta
 		Intro       string
 		LatestPosts []Post
-		Socials     []SocialLink
 	}{
+		PageMeta:    pageMeta(config.Intro),
 		Intro:       config.Intro,
 		LatestPosts: latestPosts,
-		Socials:     config.Socials,
 	}
 
 	if err := tmpl.Execute(file, data); err != nil {
@@ -111,15 +123,15 @@ func buildPostsIndexPage(posts []Post) {
 		}
 
 		data := struct {
+			PageMeta
 			Title      string
 			Posts      []Post
 			Pagination Pagination
-			Socials    []SocialLink
 		}{
+			PageMeta:   pageMeta("Blog posts from ~/zac"),
 			Title:      "Posts",
 			Posts:      pagePosts,
 			Pagination: pagination,
-			Socials:    siteConfig.Socials,
 		}
 
 		// Determine output path
@@ -159,12 +171,17 @@ func buildPostIndividualPages(posts []Post) {
 	}
 
 	for _, post := range posts {
+		description := post.Description
+		if description == "" {
+			description = "A post from ~/zac"
+		}
+
 		data := struct {
 			Post
-			Socials []SocialLink
+			PageMeta
 		}{
-			Post:    post,
-			Socials: siteConfig.Socials,
+			Post:     post,
+			PageMeta: pageMeta(description),
 		}
 		if err := buildIndividualPage(tmpl, "public/posts", post.Slug, data); err != nil {
 			log.Fatalf("Error building post %s: %v", post.Slug, err)
@@ -196,13 +213,13 @@ func buildProjectsIndexPage(projects []Project) {
 	})
 
 	data := struct {
+		PageMeta
 		Title    string
 		Projects []Project
-		Socials  []SocialLink
 	}{
+		PageMeta: pageMeta("Projects from ~/zac"),
 		Title:    "Projects",
 		Projects: sortedProjects,
-		Socials:  siteConfig.Socials,
 	}
 
 	if err := tmpl.Execute(file, data); err != nil {
@@ -224,10 +241,10 @@ func buildIndividualProjectPages(projects []Project) {
 	for _, project := range projects {
 		data := struct {
 			Project
-			Socials []SocialLink
+			PageMeta
 		}{
-			Project: project,
-			Socials: siteConfig.Socials,
+			Project:  project,
+			PageMeta: pageMeta(project.Description),
 		}
 		if err := buildIndividualPage(tmpl, "public/projects", project.Slug, data); err != nil {
 			log.Fatalf("Error building project %s: %v", project.Slug, err)
@@ -261,7 +278,7 @@ buildSimplePage is a helper for building single-page sections like
 About and Changelog. It parses a markdown file (no frontmatter),
 applies a template, and outputs to the specified path.
 */
-func buildSimplePage(contentPath, templatePath, outputPath, title string) {
+func buildSimplePage(contentPath, templatePath, outputPath, title, description string) {
 	page, err := parsePageData(contentPath, title)
 	if err != nil {
 		log.Fatalf("Error parsing %s content: %v", title, err)
@@ -280,10 +297,10 @@ func buildSimplePage(contentPath, templatePath, outputPath, title string) {
 
 	data := struct {
 		Page
-		Socials []SocialLink
+		PageMeta
 	}{
-		Page:    page,
-		Socials: siteConfig.Socials,
+		Page:     page,
+		PageMeta: pageMeta(description),
 	}
 
 	if err := tmpl.Execute(file, data); err != nil {
@@ -301,6 +318,7 @@ func buildAboutPage() {
 		"templates/about.html",
 		"public/about/index.html",
 		"About",
+		"About ~/zac",
 	)
 }
 
@@ -314,6 +332,7 @@ func buildChangelogPage() {
 		"templates/changelog.html",
 		"public/changelog/index.html",
 		"Changelog",
+		"Changelog for ~/zac",
 	)
 }
 
@@ -334,11 +353,11 @@ func build404Page() {
 	defer file.Close()
 
 	data := struct {
-		Title   string
-		Socials []SocialLink
+		PageMeta
+		Title string
 	}{
-		Title:   "404 - Not Found",
-		Socials: siteConfig.Socials,
+		PageMeta: pageMeta("Page not found"),
+		Title:    "404 - Not Found",
 	}
 
 	if err := tmpl.Execute(file, data); err != nil {
@@ -394,15 +413,15 @@ func buildArchivePage(posts []Post) {
 	defer file.Close()
 
 	data := struct {
+		PageMeta
 		Title      string
 		YearGroups []YearGroup
 		TotalPosts int
-		Socials    []SocialLink
 	}{
+		PageMeta:   pageMeta("Archive of all posts on ~/zac"),
 		Title:      "Archive",
 		YearGroups: yearGroups,
 		TotalPosts: len(posts),
-		Socials:    siteConfig.Socials,
 	}
 
 	if err := tmpl.Execute(file, data); err != nil {
@@ -489,15 +508,15 @@ func buildTagPages(posts []Post, projects []Project) {
 	}
 
 	indexData := struct {
+		PageMeta
 		Title    string
 		Tags     []TagInfo
 		TagCount int
-		Socials  []SocialLink
 	}{
+		PageMeta: pageMeta("Browse all tags on ~/zac"),
 		Title:    "Tags",
 		Tags:     tagInfos,
 		TagCount: len(tagInfos),
-		Socials:  siteConfig.Socials,
 	}
 
 	if err := indexTmpl.Execute(indexFile, indexData); err != nil {
@@ -530,21 +549,21 @@ func buildTagPages(posts []Post, projects []Project) {
 		}
 
 		data := struct {
+			PageMeta
 			Tag          string
 			Posts        []Post
 			Projects     []Project
 			PostCount    int
 			ProjectCount int
 			TotalCount   int
-			Socials      []SocialLink
 		}{
+			PageMeta:     pageMeta(fmt.Sprintf("Posts and projects tagged %q on ~/zac", tag)),
 			Tag:          tag,
 			Posts:        content.Posts,
 			Projects:     content.Projects,
 			PostCount:    len(content.Posts),
 			ProjectCount: len(content.Projects),
 			TotalCount:   len(content.Posts) + len(content.Projects),
-			Socials:      siteConfig.Socials,
 		}
 
 		if err := tagTmpl.Execute(file, data); err != nil {
@@ -553,4 +572,18 @@ func buildTagPages(posts []Post, projects []Project) {
 		}
 		file.Close()
 	}
+}
+
+/*
+buildRobotsTxt writes public/robots.txt telling crawlers to stay out entirely.
+*/
+func buildRobotsTxt() {
+	file, err := os.Create("public/robots.txt")
+	if err != nil {
+		log.Fatalf("Error creating robots.txt: %v", err)
+	}
+	defer file.Close()
+
+	fmt.Fprintln(file, "User-agent: *")
+	fmt.Fprintln(file, "Disallow: /")
 }

@@ -1,5 +1,7 @@
 intro: "Hi, I'm Zac! Welcome!"
 
+domain: "https://zact.dev"
+
 socials:
   - name: github
     url: https://github.com/zac-perry?tab=overview&from=2026-02-01&to=2026-02-15 

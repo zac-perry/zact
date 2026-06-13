@@ -37,7 +37,7 @@ public/         -- generated site output (build artifact)
 ## Building
 
 ```bash
-make && ./bin/main
+make run 
 ```
 
 This builds the site into `public/` and serves it locally at `http://localhost:8080`.
