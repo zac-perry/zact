@@ -1,77 +1,47 @@
+# Zact
+
+Zact is a minimal static site generator written in Go. It converts Markdown content into a themed, statically-hosted website — no client-side framework, no build complexity, just Go templates and Markdown.
+
+This repo is both the generator itself and the source for the site it builds.
+
+## Features
+
+- Markdown → HTML via [Goldmark](https://github.com/yuin/goldmark) (syntax highlighting, footnotes, etc.)
+- YAML frontmatter for post/project metadata
+- Go `html/template` based layouts
+- Automatic tag pages, archive, and pagination
+- Static asset handling with image optimization
+
 ## Structure
-main.go -- most of the code 
-public/ 
-    - All sub dir for paths and html files to render 
-    - posts/
-    - projects/
-    - tags/
 
-templates/
-    - all html templates
+```
+main.go         -- entry point, build orchestration
+builders.go     -- page builder functions (home, posts, projects, tags, etc.)
+content.go      -- markdown parsing and content collection
+types.go        -- shared data structs
+utils.go        -- helpers (logging, file copying, image optimization, etc.)
 
-content/
-    - markdown files in specified sub directories
-    - posts/ etc
+content/        -- markdown source files
+  posts/
+  projects/
+  about.md
+  changelog.md
 
-static/
-    - images
-    - css
+templates/      -- Go HTML templates for each page type
 
+static/         -- images, CSS, JS (copied as-is to public/)
 
-## Workflow: Publishing a New Post
-
-Assuming the site is set up to deploy via GitHub Actions (pushing to `main` triggers a build and deploy to GitHub Pages):
-
-### 1. Create the post
-
-Create a new `.md` file in `content/posts/`:
-
-```markdown
----
-title: Your Post Title
-date: 2024-03-15
-tags:
-  - tag1
-  - tag2
----
-
-Your content here. Supports **bold**, *italic*, `code`, and all standard markdown.
+public/         -- generated site output (build artifact)
 ```
 
-The filename becomes the URL slug (e.g., `my-new-post.md` → `/posts/my-new-post/`).
-
-### 2. Preview locally
+## Building
 
 ```bash
 make && ./bin/main
 ```
 
-Then visit `http://localhost:8080` to check how it looks.
+This builds the site into `public/` and serves it locally at `http://localhost:8080`.
 
-### 3. Commit and push
+## Publishing Content
 
-```bash
-git add content/posts/your-post.md
-git commit -m "Add post: Your Post Title"
-git push origin main
-```
-
-GitHub Actions will automatically build and deploy the site.
-
-### Adding a Project
-
-Same process, but create the file in `content/projects/` with a `description` field:
-
-```markdown
----
-title: Project Name
-date: 2024-03-15
-description: A brief one-liner about the project
-tags:
-  - go
-  - web
----
-
-Full project description and details here.
-```
-
+See [WORKFLOW.md](WORKFLOW.md) for the steps to write and publish a new post or project.

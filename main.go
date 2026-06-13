@@ -112,10 +112,17 @@ func serve() {
 }
 
 /*
-main wipes the public folder, rebuilds everything, and starts the dev server.
+main wipes the public folder and rebuilds everything. Pass "build" as the
+first arg to just build and exit (used by CI); otherwise it also starts
+the local dev server.
 */
 func main() {
 	clearPublicAndRebuild()
 	buildSite()
+
+	if len(os.Args) > 1 && os.Args[1] == "build" {
+		return
+	}
+
 	serve()
 }
