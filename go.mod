@@ -4,7 +4,7 @@ go 1.24.4
 
 require (
 	github.com/disintegration/imaging v1.6.2
-	github.com/yuin/goldmark v1.7.16
+	github.com/yuin/goldmark v1.8.4
 	github.com/yuin/goldmark-highlighting/v2 v2.0.0-20230729083705-37449abec8cc
 	gopkg.in/yaml.v3 v3.0.1
 )
